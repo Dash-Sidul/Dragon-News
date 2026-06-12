@@ -7,8 +7,8 @@ const SocialLogin = () => {
             <h2 className="font-bold">Login With</h2>
 
             <div className="flex flex-col gap-3">
-                <button className="btn bg-transparent text-blue-500 border border-blue-500"> <FaGoogle></FaGoogle> Login With Google</button>
-                <button className="btn bg-transparent text-yellow-700 border border-yellow-700"> <FaGithub></FaGithub> Login With Github</button>
+                <button className="btn bg-transparent text-blue-500 border border-blue-500 hover:bg-blue-300"> <FaGoogle size={24}></FaGoogle> Login With Google</button>
+                <button className="btn bg-transparent text-yellow-700 border hover:bg-yellow-100 border-yellow-700"> <FaGithub size={24}></FaGithub> Login With Github</button>
             </div>
         </div>
     );

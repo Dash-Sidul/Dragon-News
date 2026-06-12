@@ -6,7 +6,7 @@ const Navbar = () => {
     return (
         <div className="flex justify-between mt-8">
             <div></div>
-            <div className="nav flex gap-4 text-accent font-semibold">
+            <div className="nav flex  gap-4 text-accent font-semibold">
                 <NavLink end className='bg-base-100' to='/'>Home</NavLink>
                 <NavLink to='/about'>About</NavLink>
                 <NavLink to='/carrier'>Carrier</NavLink>

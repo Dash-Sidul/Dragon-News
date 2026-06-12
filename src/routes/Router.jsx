@@ -15,6 +15,7 @@ export const router = createBrowserRouter(
                 },
                 {
                     path:'/category/:id',
+                    loader: () => fetch("/news.json"),
                     element: <CategoryNews></CategoryNews>
                 }
             ]

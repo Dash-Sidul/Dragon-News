@@ -1,9 +1,10 @@
+import CategoryNews from "../CategoryNews/CategoryNews";
 
 
 const Home = () => {
     return (
         <div >
-            home
+            <CategoryNews></CategoryNews>
         </div>
     );
 };

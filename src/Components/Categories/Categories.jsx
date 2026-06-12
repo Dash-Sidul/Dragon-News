@@ -10,7 +10,7 @@ const Categories = () => {
     console.log(id);
 
     const categoryNews = use(categoryPromise)
-    console.log(categoryNews);
+    
 
     
     
