@@ -2,6 +2,15 @@ import { createBrowserRouter } from "react-router";
 import HomeLayout from "../layouts/HomeLayout/HomeLayout";
 import Home from "../Pages/Home/Home";
 import CategoryNews from "../Pages/CategoryNews/CategoryNews";
+import NewsDetails from "../Components/NewsDeails/NewsDetails";
+import Login from "../Components/Login/Login";
+import Register from "../Components/Register/Register";
+import AuthLayouts from "../layouts/AuthLayouts/AuthLayouts";
+import NewsMore from "../Components/NewsMore/NewsMore";
+import PrivateRout from "../Components/PrivateRout/PrivateRout";
+import ErrorPage from "../Components/ErrorPage/ErrorPage";
+import About from "../Components/About/About";
+import Career from "../Components/Career/Career";
 
 export const router = createBrowserRouter(
     [
@@ -22,15 +31,41 @@ export const router = createBrowserRouter(
         },
         {
             path: '/auth',
-            element: <h2>Authentic layout</h2>
+            element: <AuthLayouts></AuthLayouts>,
+            children:[
+                {
+                    path: '/auth/login',
+                    element: <Login></Login>
+                },
+                {
+                    path: '/auth/register',
+                    element: <Register></Register>
+                }
+            ]
         },
         {
-            path: '/news',
-            element: <h2>news layout</h2>
+            path: '/news/:id',
+            loader: () => fetch("/news.json"),
+            element: <PrivateRout>
+                <NewsMore></NewsMore>
+            </PrivateRout>
+        },
+        {
+            path:'/newsDetails',
+            element:<NewsDetails></NewsDetails>
+            
         },
         {
             path: '*',
-            element: <h2>404 not Found</h2>
+            element: <ErrorPage></ErrorPage>
+        },
+        {
+            path: '/about',
+            element: <About></About>
+        },
+        {
+            path: '/career',
+            element: <Career></Career>
         }
     ]
 )

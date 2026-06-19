@@ -2,18 +2,18 @@ import { useLoaderData, useParams } from "react-router";
 import NewsCard from "../../Components/NewsCard/NewsCard";
 
 const CategoryNews = () => {
-  const categories = useLoaderData();
+  const categories = useLoaderData() || [];
 
   const { id } = useParams();
 
-  const filteredNews = categories.filter((news) => {
+  const filteredNews = (categories || []).filter((news) => {
     if (id === "0") return true;
 
     if (id === "1") return news.others.is_today_pick === true;
 
     return news.category_id == id;
   });
-  console.log(filteredNews);
+
   //   useEffect(() => {
   //     if (id == "0") {
   //       setCategoryNews(categories);

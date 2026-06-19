@@ -1,13 +1,13 @@
 import { use } from "react";
-import { NavLink, useParams } from "react-router";
+import { NavLink } from "react-router";
 
 
 const categoryPromise = fetch("/categories.json").then((res) => res.json())
 
 
 const Categories = () => {
-    const {id} = useParams()
-    console.log(id);
+   
+    
 
     const categoryNews = use(categoryPromise)
     

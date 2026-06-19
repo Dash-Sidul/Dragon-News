@@ -1,7 +1,9 @@
 
 import { FaRegBookmark, FaShareAlt, FaStar, FaEye } from "react-icons/fa";
+import { NavLink } from "react-router";
 
 const NewsCard = ({ news }) => {
+  
   const {
     title,
     author,
@@ -54,9 +56,11 @@ const NewsCard = ({ news }) => {
       <div className="p-4">
         <p className="text-accent">
           {details.slice(0, 180)}...
-          <span className="text-secondary font-semibold cursor-pointer ml-1">
+          <NavLink to={`/news/${news.id}`}>
+            <span className="text-secondary font-semibold cursor-pointer ml-1">
             Read More
           </span>
+          </NavLink>
         </p>
       </div>
 
