@@ -18,9 +18,9 @@ const SocialLogin = () => {
         <div>
             <h2 className="font-bold">Login With</h2>
 
-            <div className="flex flex-col gap-3">
-                <button onClick={handleSignInGoogle} className="btn bg-transparent text-blue-500 border border-blue-500 hover:bg-blue-300"> <FaGoogle size={24}></FaGoogle> Login With Google</button>
-                <button onClick={handleSignInGithub} className="btn bg-transparent text-yellow-700 border hover:bg-yellow-100 border-yellow-700"> <FaGithub size={24}></FaGithub> Login With Github</button>
+            <div className=" w-full gap-3">
+                <button onClick={handleSignInGoogle} className="btn w-full bg-transparent text-blue-500 border border-blue-500 hover:bg-blue-300"> <FaGoogle size={24}></FaGoogle> Login With Google</button>
+                <button onClick={handleSignInGithub} className="btn w-full mt-2 bg-transparent text-yellow-700 border hover:bg-yellow-100 border-yellow-700"> <FaGithub size={24}></FaGithub> Login With Github</button>
             </div>
         </div>
     );

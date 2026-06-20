@@ -23,7 +23,7 @@ const NewsMore = () => {
             <header>
                 <Header></Header>
             </header>
-           <main className="grid w-11/12 mx-auto gap-3 grid-cols-12">
+           <main className="lg:grid w-11/12 mx-auto gap-3 lg:grid-cols-12">
             <aside className="col-span-9">
                 <NewsCardDetails key={card.id} card= {card}></NewsCardDetails>
             </aside>

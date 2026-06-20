@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, GithubAuthProvider, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut,  } from 'firebase/auth';
+import { createUserWithEmailAndPassword, GithubAuthProvider, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile,  } from 'firebase/auth';
 
 import { auth } from '../../firebase/firebase.init';
 import { AuthContext } from '../AuthContext/AuthContext';
@@ -17,6 +17,13 @@ const AuthProvider = ({children}) => {
     const signInUser = (email, password) =>{
         return signInWithEmailAndPassword(auth, email, password)
        
+    }
+    const updateUser = (displayName, photoURL) =>{
+       return updateProfile(auth.currentUser,{
+            displayName,
+            photoURL
+        })
+
     }
      useEffect (() =>{
         const unsubscribe = onAuthStateChanged(auth, (currentUser =>{
@@ -51,6 +58,7 @@ const AuthProvider = ({children}) => {
     
 
     const authInfo = {
+        updateUser,
         loading,
         setLoading,
         signInWithGithub,

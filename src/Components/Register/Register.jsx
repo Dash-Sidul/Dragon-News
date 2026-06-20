@@ -1,5 +1,5 @@
 import { use, useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { AuthContext } from "../../Context/AuthContext/AuthContext";
 import { IoMdEyeOff } from "react-icons/io";
 import { IoEye } from "react-icons/io5";
@@ -9,8 +9,9 @@ const Register = () => {
   const [success, setSuccess] = useState("");
   const [accepted, setAccepted] = useState(false)
   const[show , setShow] = useState(false)
+  const navigate = useNavigate()
 
-  const { createUser } = use(AuthContext);
+  const { createUser , updateUser} = use(AuthContext);
 
   const handlePassword = e => {
     e.preventDefault();
@@ -42,10 +43,13 @@ const Register = () => {
       return;
     }
     createUser(email, password)
-      .then((result) => {
-        console.log(result.user);
-        setSuccess("Successfully registered ");
-      })
+    .then (async (result) =>{
+      await updateUser(name, photoURL)
+      console.log(result.user);
+      setSuccess("Successfully registered ");
+        navigate('/')
+    })
+      
       .catch((error) => {
         setErrorMessage(error.message);
       });

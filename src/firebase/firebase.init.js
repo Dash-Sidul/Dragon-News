@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCPwy2WXUwL4YF76CbQiWsJMA7VdsUMP-I",
-  authDomain: "dragon-news-924f2.firebaseapp.com",
-  projectId: "dragon-news-924f2",
-  storageBucket: "dragon-news-924f2.firebasestorage.app",
-  messagingSenderId: "362449332591",
-  appId: "1:362449332591:web:3936ae52e209fd883a609a"
+  apiKey: import.meta.env.VITE_apiKey,
+  authDomain: import.meta.env.VITE_authDomain,
+  projectId: import.meta.env.VITE_projectId,
+  storageBucket: import.meta.env.VITE_storageBucket,
+  messagingSenderId: import.meta.env.VITE_messagingSenderId,
+  appId: import.meta.env.VITE_appId,
 };
 
 // Initialize Firebase

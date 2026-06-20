@@ -11,12 +11,15 @@ import PrivateRout from "../Components/PrivateRout/PrivateRout";
 import ErrorPage from "../Components/ErrorPage/ErrorPage";
 import About from "../Components/About/About";
 import Career from "../Components/Career/Career";
+import Loading from "../Components/Loading/Loading";
 
 export const router = createBrowserRouter(
     [
         {
             path: '/',
+            loader: () => fetch("/news.json"),
             element: <HomeLayout></HomeLayout>,
+            hydrateFallbackElement: <Loading></Loading>,
             children:[
                 {
                     path:'/',
@@ -25,7 +28,8 @@ export const router = createBrowserRouter(
                 {
                     path:'/category/:id',
                     loader: () => fetch("/news.json"),
-                    element: <CategoryNews></CategoryNews>
+                    element: <CategoryNews></CategoryNews>,
+                    hydrateFallbackElement: <Loading></Loading>
                 }
             ]
         },
